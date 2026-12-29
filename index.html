@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#050816">
+  <title>Solar System Explorer | सौरमंडल</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><div><strong>UNIVERSE EXPLORER</strong><small>सौरमंडल की 3D यात्रा</small></div></div>
+    <div class="top-actions">
+      <button id="langBtn" class="ghost" aria-label="Change language">हिंदी / EN</button>
+      <button id="helpBtn" class="ghost">ⓘ <span data-i18n="guide">Guide</span></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <div class="stage-heading">
+        <div><span class="eyebrow" data-i18n="interactive">INTERACTIVE 3D MODEL</span><h1 data-i18n="title">हमारा सौरमंडल</h1></div>
+        <div class="live-pill"><i></i><span data-i18n="live">LIVE SIMULATION</span></div>
+      </div>
+      <div id="scene" class="scene">
+        <div class="loading" id="loading"><div class="loader"></div><b data-i18n="loading">3D सौरमंडल लोड हो रहा है…</b><small>Loading Three.js scene</small></div>
+        <div class="scene-hint" data-i18n="hint">Drag: घुमाएँ · Scroll/Pinch: Zoom · ग्रह चुनें</div>
+        <div class="scene-controls">
+          <button id="resetView" title="Reset view">⌖</button>
+          <button id="zoomIn" title="Zoom in">＋</button>
+          <button id="zoomOut" title="Zoom out">−</button>
+          <button id="fullscreen" title="Fullscreen">⛶</button>
+        </div>
+        <div class="scale-note" data-i18n="scale">दूरी और आकार दृश्यता के लिए समान अनुपात में नहीं हैं।</div>
+      </div>
+      <div class="controlbar">
+        <button id="playBtn" class="primary">Ⅱ <span data-i18n="pause">Pause</span></button>
+        <label class="speed-control"><span data-i18n="speed">गति</span><input id="speed" type="range" min="0" max="5" step=".1" value="1"><b id="speedValue">1.0×</b></label>
+        <button id="orbitBtn" class="toggle active" data-i18n="orbits">कक्षाएँ</button>
+        <button id="labelsBtn" class="toggle active" data-i18n="labels">नाम</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="section-head"><div><span class="eyebrow" data-i18n="explore">EXPLORE</span><h2 data-i18n="bodies">खगोलीय पिंड</h2></div><span class="count" id="bodyCount">11</span></div>
+      <div class="searchbox"><span>⌕</span><input id="search" placeholder="ग्रह खोजें / Search planets" aria-label="Search planets"></div>
+      <div id="planetList" class="planet-list"></div>
+      <div class="mini-tip"><span>✧</span><p data-i18n="tip">किसी ग्रह को चुनें और उसकी जानकारी देखें।</p></div>
+    </aside>
+  </main>
+
+  <section class="details" id="details">
+    <div class="details-title"><div><span class="eyebrow" data-i18n="planetProfile">PLANET PROFILE</span><h2 id="detailName">पृथ्वी · Earth</h2></div><button id="closeDetails" class="close">×</button></div>
+    <p id="detailSummary" class="summary"></p>
+    <div id="stats" class="stats"></div>
+    <div class="fact-box"><b data-i18n="didYouKnow">क्या आप जानते हैं? / DID YOU KNOW?</b><p id="detailFact"></p></div>
+  </section>
+
+  <section class="lower-grid">
+    <article class="info-card"><span class="eyebrow" data-i18n="sunFacts">THE STAR AT THE CENTER</span><h2 data-i18n="sunTitle">सूर्य — हमारा तारा</h2><p data-i18n="sunText">सूर्य एक G-type मुख्य-अनुक्रम तारा है। इसके केंद्र में नाभिकीय संलयन हाइड्रोजन को हीलियम में बदलता है और ऊर्जा उत्पन्न करता है।</p><div class="sun-metrics"><div><b>≈ 1.39M km</b><small data-i18n="sunDiameter">व्यास / Diameter</small></div><div><b>≈ 5,500°C</b><small data-i18n="surfaceTemp">सतह का तापमान / Surface</small></div><div><b>≈ 4.6B yr</b><small data-i18n="sunAge">आयु / Age</small></div></div></article>
+    <article class="info-card"><span class="eyebrow" data-i18n="quickFacts">QUICK FACTS</span><h2 data-i18n="spaceFacts">अंतरिक्ष तथ्य</h2><ul class="facts-list"><li data-i18n="fact1">सौरमंडल में 8 मान्य ग्रह हैं।</li><li data-i18n="fact2">बृहस्पति सबसे बड़ा ग्रह है।</li><li data-i18n="fact3">बुध सूर्य के सबसे निकट ग्रह है।</li><li data-i18n="fact4">नेपच्यून को सूर्य की एक परिक्रमा में लगभग 165 पृथ्वी-वर्ष लगते हैं।</li></ul></article>
+  </section>
+
+
+  <section class="lower-grid phase-two">
+    <article class="info-card">
+      <span class="eyebrow">BEYOND THE 8 PLANETS</span>
+      <h2 data-i18n="dwarfTitle">बौने ग्रह / Dwarf planets</h2>
+      <p data-i18n="dwarfText">प्लूटो और सेरेस जैसे पिंड सूर्य की परिक्रमा करते हैं, लेकिन ग्रह की सभी शर्तें पूरी नहीं करते।</p>
+      <div class="dwarf-row"><span class="dwarf-swatch pluto"></span><div><b>Pluto · प्लूटो</b><small>Kuiper Belt · सूर्य से औसत दूरी ≈ 5.9 billion km</small></div></div>
+      <div class="dwarf-row"><span class="dwarf-swatch ceres"></span><div><b>Ceres · सेरेस</b><small>Asteroid Belt · सूर्य से औसत दूरी ≈ 414 million km</small></div></div>
+    </article>
+    <article class="info-card">
+      <span class="eyebrow">HUMANITY IN SPACE</span>
+      <h2 data-i18n="missionsTitle">अंतरिक्ष मिशन / Space missions</h2>
+      <ul class="facts-list">
+        <li><b>Voyager 1 (1977)</b> — बाहरी ग्रहों के अध्ययन के बाद interstellar space में यात्रा।</li>
+        <li><b>Juno (2011)</b> — बृहस्पति के वातावरण और आंतरिक संरचना का अध्ययन।</li>
+        <li><b>Perseverance (2020)</b> — मंगल पर चट्टानों और प्राचीन जीवन के संकेतों की खोज।</li>
+        <li><b>New Horizons (2006)</b> — प्लूटो के पास से उड़ान भरने वाला मिशन।</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer>UNIVERSE EXPLORER <span>·</span> Educational 3D simulation <span>·</span> <span data-i18n="footer">विज्ञान सीखें, ब्रह्मांड खोजें।</span></footer>
+
+  <div class="modal" id="helpModal" aria-hidden="true"><div class="modal-card"><button id="modalClose" class="close">×</button><span class="eyebrow">HOW TO EXPLORE</span><h2 data-i18n="howTitle">कैसे इस्तेमाल करें</h2><ul><li data-i18n="how1">3D दृश्य को उँगली या माउस से खींचकर घुमाएँ।</li><li data-i18n="how2">Pinch या माउस व्हील से Zoom करें।</li><li data-i18n="how3">किसी ग्रह पर टैप करके उसकी जानकारी खोलें।</li><li data-i18n="how4">गति स्लाइडर से परिक्रमा की रफ्तार बदलें।</li></ul><p class="modal-note" data-i18n="howNote">बेहतर अनुभव के लिए इंटरनेट कनेक्शन आवश्यक है, क्योंकि Three.js CDN से लोड होता है।</p></div></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
